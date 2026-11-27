@@ -123,9 +123,9 @@
 
         /* Safe-area padding for notched phones in landscape */
         .hud-safe-top {
-            padding-top: max(0.5rem, env(safe-area-inset-top));
-            padding-left: max(0.65rem, env(safe-area-inset-left));
-            padding-right: max(0.65rem, env(safe-area-inset-right));
+            padding-top: max(0.35rem, env(safe-area-inset-top));
+            padding-left: max(0.5rem, env(safe-area-inset-left));
+            padding-right: max(0.5rem, env(safe-area-inset-right));
         }
         .controls-safe-bottom {
             padding-bottom: max(0.55rem, env(safe-area-inset-bottom));
@@ -192,26 +192,26 @@
             /* Compact Ride Offer Card so the 3D road stays clearly visible */
             #ride-offer-card {
                 bottom: auto;
-                top: 4.1rem;
-                max-width: 430px;
+                top: 3.35rem;
+                max-width: 390px;
             }
             #ride-offer-card .comic-box-yellow {
-                padding: 0.45rem 0.65rem;
+                padding: 0.4rem 0.6rem;
             }
             #ride-offer-locations {
                 display: flex;
                 gap: 0.5rem;
-                padding: 0.3rem 0.5rem;
-                margin-bottom: 0.4rem;
+                padding: 0.25rem 0.45rem;
+                margin-bottom: 0.35rem;
             }
             #ride-offer-locations > div {
                 flex: 1;
                 min-width: 0;
             }
             #accept-ride-btn {
-                padding-top: 0.25rem;
-                padding-bottom: 0.25rem;
-                font-size: 1.1rem;
+                padding-top: 0.2rem;
+                padding-bottom: 0.2rem;
+                font-size: 1.05rem;
             }
 
             /* Side-by-side Full Map Modal in Phone Landscape */
@@ -274,87 +274,87 @@
     <!-- Comic Action Onomatopoeia Floating Container -->
     <div id="fx-overlay" class="pointer-events-none absolute inset-0 overflow-hidden z-10"></div>
 
-    <!-- Top HUD (Cleanly spaced for Phone Landscape & Laptop) -->
-    <div id="hud" class="hidden absolute top-0 left-0 right-0 hud-safe-top lg:p-4 flex justify-between items-start gap-1.5 sm:gap-3 z-20 pointer-events-none">
+    <!-- Top HUD (Compact Top-Center Order Pill so Phone Map & Road stay 100% Uncompressed) -->
+    <div id="hud" class="hidden absolute top-0 left-0 right-0 hud-safe-top lg:p-4 flex justify-between items-start gap-1 sm:gap-2.5 z-20 pointer-events-none">
         <!-- Top-Left: Earnings, Trips, Speed & Active Vehicle -->
-        <div class="flex flex-col gap-1 sm:gap-1.5 shrink-0">
-            <div class="comic-box px-2.5 py-1 sm:px-3.5 sm:py-1.5 bg-white flex items-center gap-2 sm:gap-3">
+        <div class="flex flex-col gap-1 shrink-0">
+            <div class="comic-box px-2 py-1 sm:px-3 sm:py-1.5 bg-white flex items-center gap-1.5 sm:gap-2.5">
                 <div>
-                    <div class="text-[8px] sm:text-[10px] font-black uppercase text-gray-500 tracking-wider leading-none">Earnings</div>
-                    <div class="comic-font text-lg sm:text-2xl lg:text-3xl text-green-500 comic-text-stroke-sm leading-tight">₹<span id="earnings-display">0</span></div>
+                    <div class="text-[7px] sm:text-[9px] font-black uppercase text-gray-500 tracking-wider leading-none">Earn</div>
+                    <div class="comic-font text-base sm:text-2xl lg:text-3xl text-green-500 comic-text-stroke-sm leading-tight">₹<span id="earnings-display">0</span></div>
                 </div>
-                <div class="h-6 w-0.5 bg-gray-900 rounded-full"></div>
+                <div class="h-5 sm:h-6 w-0.5 bg-gray-900 rounded-full"></div>
                 <div>
-                    <div class="text-[8px] sm:text-[10px] font-black uppercase text-gray-500 tracking-wider leading-none">Trips</div>
-                    <div id="trips-display" class="comic-font text-lg sm:text-2xl lg:text-3xl text-yellow-400 comic-text-stroke-sm leading-tight">0</div>
+                    <div class="text-[7px] sm:text-[9px] font-black uppercase text-gray-500 tracking-wider leading-none">Trips</div>
+                    <div id="trips-display" class="comic-font text-base sm:text-2xl lg:text-3xl text-yellow-400 comic-text-stroke-sm leading-tight">0</div>
                 </div>
-                <div class="h-6 w-0.5 bg-gray-900 rounded-full"></div>
+                <div class="h-5 sm:h-6 w-0.5 bg-gray-900 rounded-full"></div>
                 <div>
-                    <div class="text-[8px] sm:text-[10px] font-black uppercase text-gray-500 tracking-wider leading-none">Speed</div>
-                    <div class="font-black text-xs sm:text-sm lg:text-base text-gray-900 leading-tight"><span id="speed-display">0</span> <span class="text-[9px] sm:text-[10px]">km/h</span></div>
+                    <div class="text-[7px] sm:text-[9px] font-black uppercase text-gray-500 tracking-wider leading-none">Speed</div>
+                    <div class="font-black text-[11px] sm:text-sm lg:text-base text-gray-900 leading-tight"><span id="speed-display">0</span> <span class="text-[8px] sm:text-[10px]">km/h</span></div>
                 </div>
             </div>
             <!-- Active Vehicle Badge -->
-            <div id="hud-vehicle-badge" class="comic-box px-2 py-0.5 sm:px-2.5 sm:py-1 bg-yellow-400 text-gray-900 font-black text-[9px] sm:text-xs uppercase tracking-wide w-fit">
+            <div id="hud-vehicle-badge" class="comic-box px-1.5 py-0.5 sm:px-2.5 sm:py-1 bg-yellow-400 text-gray-900 font-black text-[8px] sm:text-xs uppercase tracking-wide w-fit">
                 🛵 DINOXT BIKE
             </div>
         </div>
 
-        <!-- Top-Center: Turn-by-Turn Navigation Banner -->
-        <div id="nav-banner" class="comic-box bg-gray-900 text-white px-2 py-1 sm:px-3.5 sm:py-2 flex items-center gap-2 sm:gap-2.5 flex-1 max-w-[235px] sm:max-w-xs md:max-w-sm lg:max-w-md pointer-events-auto border-yellow-400">
-            <div id="nav-arrow-box" class="w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-lg sm:rounded-xl bg-yellow-400 text-gray-900 border-2 border-white flex items-center justify-center text-base sm:text-xl lg:text-2xl font-black shrink-0 shadow-md">
+        <!-- Top-Center: Ultra-Compact Order & Turn Pill on Mobile, Expanded on Large Screens -->
+        <div id="nav-banner" class="comic-box bg-gray-900/95 text-white px-1.5 py-1 sm:px-2.5 sm:py-1.5 lg:px-3.5 lg:py-2 flex items-center gap-1.5 sm:gap-2 min-w-0 max-w-[138px] sm:max-w-[200px] md:max-w-[260px] lg:max-w-md pointer-events-auto border-yellow-400">
+            <div id="nav-arrow-box" class="w-6 h-6 sm:w-8 sm:h-8 lg:w-11 lg:h-11 rounded-md sm:rounded-xl bg-yellow-400 text-gray-900 border border-white sm:border-2 flex items-center justify-center text-xs sm:text-base lg:text-2xl font-black shrink-0 shadow-sm">
                 ⬆️
             </div>
-            <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5">
-                    <span id="nav-stage-pill" class="bg-green-500 text-gray-950 text-[8px] sm:text-[10px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0">
+            <div class="min-w-0 flex-1 leading-none">
+                <div class="flex items-center gap-1">
+                    <span id="nav-stage-pill" class="bg-green-500 text-gray-950 text-[7px] sm:text-[9px] font-black px-1 py-0.5 rounded uppercase tracking-tight shrink-0">
                         PICKUP
                     </span>
-                    <span id="nav-dist-text" class="font-black text-yellow-400 text-[11px] sm:text-xs lg:text-sm truncate">120 m</span>
+                    <span id="nav-dist-text" class="font-black text-yellow-400 text-[10px] sm:text-xs lg:text-sm truncate">120 m</span>
                 </div>
-                <div id="nav-instruction" class="font-extrabold text-white text-[11px] sm:text-xs lg:text-sm truncate leading-tight mt-0.5">
-                    Head North on MG Road
+                <div id="nav-instruction" class="font-bold text-white text-[9px] sm:text-[11px] lg:text-sm truncate mt-0.5">
+                    Head North
                 </div>
-                <div id="nav-landmark" class="text-[9px] sm:text-[11px] font-bold text-gray-300 truncate">
+                <div id="nav-landmark" class="hidden md:block text-[10px] lg:text-[11px] font-bold text-gray-300 truncate mt-0.5">
                     🟢 Pickup: Priya @ Indiranagar
                 </div>
             </div>
-            <button id="skip-order-btn" class="bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-600 rounded-lg px-2 py-1 text-[10px] sm:text-xs font-black uppercase shrink-0" title="New Pickup Request">
+            <button id="skip-order-btn" class="bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-600 rounded px-1.5 py-0.5 sm:px-2 sm:py-1 text-[9px] sm:text-xs font-black uppercase shrink-0" title="New Pickup Request">
                 ↻
             </button>
         </div>
 
-        <!-- Top-Right: Utility Buttons + Power Meter + Live Town Mini-Map Side-by-Side -->
+        <!-- Top-Right: Utility Buttons + Power Meter + Full-Size Live Town Mini-Map -->
         <div class="flex items-start gap-1.5 sm:gap-2 pointer-events-auto shrink-0">
             <!-- Utility Buttons & Power Bar Column -->
-            <div class="flex flex-col items-end gap-1 sm:gap-1.5">
+            <div class="flex flex-col items-end gap-1">
                 <div class="flex justify-end gap-1">
-                    <button id="mute-btn" class="comic-btn bg-white px-2 py-1 sm:p-2 rounded-lg sm:rounded-xl font-black text-gray-900 text-xs sm:text-sm" title="Toggle Sound">
+                    <button id="mute-btn" class="comic-btn bg-white px-1.5 py-0.5 sm:p-1.5 rounded-lg font-black text-gray-900 text-[11px] sm:text-sm" title="Toggle Sound">
                         🔊
                     </button>
-                    <button id="spawn-traffic-btn" class="comic-btn bg-cyan-400 hover:bg-cyan-300 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg sm:rounded-xl font-black text-gray-900 text-[10px] sm:text-xs uppercase" title="Add More Vehicles (V)">
+                    <button id="spawn-traffic-btn" class="comic-btn bg-cyan-400 hover:bg-cyan-300 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-lg font-black text-gray-900 text-[9px] sm:text-xs uppercase" title="Add More Vehicles (V)">
                         +🛺
                     </button>
-                    <button id="garage-btn" class="comic-btn bg-yellow-400 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg sm:rounded-xl font-black text-gray-900 text-[10px] sm:text-xs uppercase">
+                    <button id="garage-btn" class="comic-btn bg-yellow-400 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-lg font-black text-gray-900 text-[9px] sm:text-xs uppercase">
                         Ride
                     </button>
                 </div>
 
                 <!-- Superpower Charge Bar -->
-                <div class="comic-box px-2 py-1 sm:p-2 bg-gray-900 w-24 sm:w-32 lg:w-40">
-                    <div class="flex justify-between text-[8px] sm:text-[10px] font-black text-white uppercase mb-0.5">
+                <div class="comic-box px-1.5 py-1 sm:p-1.5 bg-gray-900 w-20 sm:w-28 lg:w-36">
+                    <div class="flex justify-between text-[7px] sm:text-[9px] font-black text-white uppercase mb-0.5">
                         <span id="power-label">Power</span>
                         <span id="power-pct" class="text-yellow-400">READY!</span>
                     </div>
-                    <div class="w-full h-1.5 sm:h-2.5 bg-gray-700 rounded-full overflow-hidden border border-gray-500">
+                    <div class="w-full h-1.5 sm:h-2 bg-gray-700 rounded-full overflow-hidden border border-gray-500">
                         <div id="power-bar" class="h-full bg-gradient-to-r from-yellow-400 via-orange-500 to-pink-500 transition-all duration-100" style="width: 100%;"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Live Town Mini-Map (Tap to Expand Full Bengaluru Map) -->
+            <!-- Live Town Mini-Map (Full Uncompressed Square Size on Phone & Desktop) -->
             <div id="minimap-card" class="comic-box bg-white p-0.5 sm:p-1 relative cursor-pointer overflow-hidden shrink-0" title="Open Full Town Map (N)">
-                <canvas id="minimap-canvas" width="144" height="144" class="w-20 h-20 sm:w-24 sm:h-24 lg:w-36 lg:h-36 rounded-lg sm:rounded-xl block bg-slate-50"></canvas>
+                <canvas id="minimap-canvas" width="160" height="160" class="w-24 h-24 sm:w-28 sm:h-28 lg:w-36 lg:h-36 rounded-lg sm:rounded-xl block bg-slate-50"></canvas>
                 <div class="absolute bottom-1 left-1 right-1 flex justify-between items-center pointer-events-none gap-0.5">
                     <span class="bg-yellow-400/95 text-gray-900 border border-gray-900 text-[7px] sm:text-[8px] lg:text-[9px] font-black px-1 py-0.5 rounded uppercase leading-none">
                         🗺️ MAP
@@ -3282,20 +3282,20 @@ function updateNavigationGuidance() {
     const stagePill = document.getElementById('nav-stage-pill');
     const arrowBox = document.getElementById('nav-arrow-box');
     if (isPickup) {
-        stagePill.textContent = m.kind === 'parcel' ? 'PICK PARCEL' : 'PICK RIDER';
-        stagePill.className = 'bg-green-500 text-gray-950 text-[8px] sm:text-[10px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0';
-        arrowBox.className = 'w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-lg sm:rounded-xl bg-green-400 text-gray-900 border-2 border-white flex items-center justify-center text-base sm:text-xl lg:text-2xl font-black shrink-0 shadow-md';
+        stagePill.textContent = m.kind === 'parcel' ? 'PICKUP' : 'RIDER';
+        stagePill.className = 'bg-green-500 text-gray-950 text-[7px] sm:text-[9px] font-black px-1 py-0.5 rounded uppercase tracking-tight shrink-0';
+        arrowBox.className = 'w-6 h-6 sm:w-8 sm:h-8 lg:w-11 lg:h-11 rounded-md sm:rounded-xl bg-green-400 text-gray-900 border border-white sm:border-2 flex items-center justify-center text-xs sm:text-base lg:text-2xl font-black shrink-0 shadow-sm';
         document.getElementById('nav-landmark').textContent = `🟢 ${m.pickupName} • ₹${m.fare}`;
     } else {
-        stagePill.textContent = m.kind === 'parcel' ? 'DROP PARCEL' : 'DROP RIDER';
-        stagePill.className = 'bg-red-500 text-white text-[8px] sm:text-[10px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0';
-        arrowBox.className = 'w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-lg sm:rounded-xl bg-red-500 text-white border-2 border-white flex items-center justify-center text-base sm:text-xl lg:text-2xl font-black shrink-0 shadow-md';
+        stagePill.textContent = 'DROP';
+        stagePill.className = 'bg-red-500 text-white text-[7px] sm:text-[9px] font-black px-1 py-0.5 rounded uppercase tracking-tight shrink-0';
+        arrowBox.className = 'w-6 h-6 sm:w-8 sm:h-8 lg:w-11 lg:h-11 rounded-md sm:rounded-xl bg-red-500 text-white border border-white sm:border-2 flex items-center justify-center text-xs sm:text-base lg:text-2xl font-black shrink-0 shadow-sm';
         document.getElementById('nav-landmark').textContent = `📍 ${m.dropName} • ₹${m.fare}`;
     }
 
     arrowBox.textContent = arrow;
     document.getElementById('nav-dist-text').textContent = distStr;
-    document.getElementById('nav-instruction').textContent = `${turnAction} on ${streetName}`;
+    document.getElementById('nav-instruction').textContent = `${turnAction} • ${streetName}`;
     document.getElementById('minimap-total-dist').textContent = distStr;
 }
 
@@ -3502,7 +3502,7 @@ function drawTownMapOnCanvas(ctx, size, centerX, centerZ, pixelsPerMeter, isFull
 }
 
 function renderTownMaps() {
-    drawTownMapOnCanvas(minimapCtx, 144, state.pos.x, state.pos.z, 0.42, false);
+    drawTownMapOnCanvas(minimapCtx, 160, state.pos.x, state.pos.z, 0.44, false);
 
     const fullModal = document.getElementById('fullmap-modal');
     if (!fullModal.classList.contains('hidden')) {
